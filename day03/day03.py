@@ -22,4 +22,30 @@ for x in range(rows):
 
                     count += 1
 
+            for n in range(1, rows):
+                for m in range(1, cols):
+
+                    # A
+                    ax = x + n
+                    ay = y + m
+
+                    # B
+                    bx = x + m
+                    by = y - n
+
+                    # C
+                    cx = x + n + m
+                    cy = y + m - n
+
+                    # 检查四个点是否在矩阵内
+                    if (0 <= ax < rows and 0 <= ay < cols and
+                        0 <= bx < rows and 0 <= by < cols and
+                        0 <= cx < rows and 0 <= cy < cols):
+
+                        if (matrix[ax][ay] == "#" and
+                            matrix[bx][by] == "#" and
+                            matrix[cx][cy] == "#"):
+
+                            count += 1
+
 print(count)
